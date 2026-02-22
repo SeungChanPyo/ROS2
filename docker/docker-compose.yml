@@ -1,0 +1,15 @@
+services:
+  ros2:
+    build: .
+    container_name: ros2_humble_novnc
+    environment:
+      - VNC_PW=ros2
+      - VNC_RESOLUTION=1920x1080
+      - VNC_COL_DEPTH=24
+    ports:
+      - "6080:6080"   # noVNC web
+      - "5901:5901"   # VNC client (optional)
+    volumes:
+      - ../ws:/root/ros2_ws
+    shm_size: "1gb"
+    restart: unless-stopped
